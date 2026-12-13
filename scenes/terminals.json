@@ -1,0 +1,28 @@
+{
+ "id": "terminals",
+ "title": "Two terminals, and which one a command goes in",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "Some commands run in your Mac's own Terminal. Its prompt has your name and your Mac's.",
+   "move_ms": 1400,
+   "hold_ms": 3580
+  },
+  {
+   "t": "The rest run on the server, in a terminal the AWS console opens in a browser tab. Its prompt starts with ubuntu@ip.",
+   "move_ms": 1400,
+   "hold_ms": 4450
+  },
+  {
+   "t": "A Mac command pasted on the server just fails, and so does the opposite. It happened both ways on 13 Dec, so look at the prompt before every paste.",
+   "move_ms": 2000,
+   "hold_ms": 5410
+  },
+  {
+   "t": "The browser tab drops after a while idle. tmux keeps your work running on the server, and tmux attach -t deploy, from a fresh tab, brings it back.",
+   "move_ms": 2400,
+   "hold_ms": 5380
+  }
+ ]
+}

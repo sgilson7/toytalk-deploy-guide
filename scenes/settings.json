@@ -1,0 +1,28 @@
+{
+ "id": "settings",
+ "title": "Settings: Llama, and never OpenAI",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "A loop adds every setting the release needs that the server doesn't have. One line asks for a value, the reply check's model, and that's expected.",
+   "move_ms": 1800,
+   "hold_ms": 5380
+  },
+  {
+   "t": "All six model settings name Llama, and the model's address is the tunnel's end on the server.",
+   "move_ms": 1600,
+   "hold_ms": 3790
+  },
+  {
+   "t": "The OpenAI key stays empty, so students' words go only to Llama on Hazel. Check it every deploy, because the old settings can still name OpenAI.",
+   "move_ms": 1800,
+   "hold_ms": 5320
+  },
+  {
+   "t": "The key for Llama is copied from Hazel straight into the file. Secret values never go into chat, a message or git.",
+   "move_ms": 2000,
+   "hold_ms": 4420
+  }
+ ]
+}

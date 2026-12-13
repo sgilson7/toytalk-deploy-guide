@@ -1,0 +1,33 @@
+{
+ "id": "code",
+ "title": "Carrying the code to the server",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "The servers can't pull from GitHub. The repository is private, and the organization has turned off deploy keys, the usual way a server gets in.",
+   "move_ms": 1600,
+   "hold_ms": 5290
+  },
+  {
+   "t": "So on your Mac, git bundle packs everything the server doesn't have yet into one file, and base64 turns it into text you can paste.",
+   "move_ms": 1600,
+   "hold_ms": 4930
+  },
+  {
+   "t": "Prod's was 16,645 lines, so it went over in four parts. Each part's hash has to match on both sides before you go on.",
+   "move_ms": 2400,
+   "hold_ms": 4510
+  },
+  {
+   "t": "Then git fetch reads the tag from the bundle, and the server has the release.",
+   "move_ms": 1200,
+   "hold_ms": 3310
+  },
+  {
+   "t": "An owner of the GitHub organization can turn deploy keys on. Then the server fetches the tag itself, and none of this is needed.",
+   "move_ms": 1400,
+   "hold_ms": 4840
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "gpu",
+ "title": "Booking a GPU on Hazel",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "The 3-day job asks for an L40. The group may use 8 at once, and all 8 were busy, so it waited in the queue.",
+   "move_ms": 1800,
+   "hold_ms": 4210
+  },
+  {
+   "t": "Its estimated start moved four times in an hour on 13 Dec. An estimate isn't a booking.",
+   "move_ms": 2000,
+   "hold_ms": 3610
+  },
+  {
+   "t": "Short jobs on an A10 had room and started straight away, for just under 2 hours. Since 13 Dec, HPC suggests the scavenger queue on the same GPUs, for up to 4 days.",
+   "move_ms": 1800,
+   "hold_ms": 5890
+  },
+  {
+   "t": "Llama takes about 20 minutes to load. When the log says Application startup complete and the model answers 401, it's ready.",
+   "move_ms": 2200,
+   "hold_ms": 4690
+  }
+ ]
+}

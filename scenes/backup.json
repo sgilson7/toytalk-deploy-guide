@@ -1,0 +1,28 @@
+{
+ "id": "backup",
+ "title": "Look first, then back up",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "First look without changing anything. What's running, the free disk, the certificate's dates, any edits someone made on the server, and how much data there is.",
+   "move_ms": 1800,
+   "hold_ms": 5770
+  },
+  {
+   "t": "Then stop nginx so nothing new gets written, and copy the database, the uploaded files, the settings and the server's hand edits into one folder.",
+   "move_ms": 2000,
+   "hold_ms": 5350
+  },
+  {
+   "t": "Restore the database copy into a scratch database and compare every table. On prod it held, 29,942 rows and 241 files, and the scratch copy was dropped.",
+   "move_ms": 2200,
+   "hold_ms": 5560
+  },
+  {
+   "t": "Prod's data comes from real studies, so the backup stays on the server, readable only by ubuntu, and gets deleted after 30 days.",
+   "move_ms": 1200,
+   "hold_ms": 4840
+  }
+ ]
+}

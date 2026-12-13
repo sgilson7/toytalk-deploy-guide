@@ -1,0 +1,33 @@
+{
+ "id": "build",
+ "title": "The tunnel, then the build",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "Open the tunnel in its own tmux session, then check the model answers through it. 401 means it's there and wants its key.",
+   "move_ms": 1600,
+   "hold_ms": 4630
+  },
+  {
+   "t": "Run the prod script. It stops the whole site first, then builds every service.",
+   "move_ms": 2000,
+   "hold_ms": 3340
+  },
+  {
+   "t": "Some steps print nothing for minutes. Prod's export of one image took 7 of them. Leave it alone unless it says ERROR.",
+   "move_ms": 2200,
+   "hold_ms": 4510
+  },
+  {
+   "t": "Then the database changes run. They only go one way, which is why the backup came first.",
+   "move_ms": 1400,
+   "hold_ms": 3640
+  },
+  {
+   "t": "It ends with exit 0 and the site comes back up. On prod the whole build took 22 minutes.",
+   "move_ms": 1200,
+   "hold_ms": 3640
+  }
+ ]
+}

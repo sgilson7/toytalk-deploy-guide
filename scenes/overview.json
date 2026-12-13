@@ -1,0 +1,28 @@
+{
+ "id": "overview",
+ "title": "The day, in order",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "A deploy is the same nine stages on each server. dev.toytalk.org goes first, and toytalk.org only once dev's checks pass.",
+   "move_ms": 1200,
+   "hold_ms": 4630
+  },
+  {
+   "t": "The first five change nothing students see. Book the GPU, get onto the server, make room on its disk, carry the code over and look around.",
+   "move_ms": 2000,
+   "hold_ms": 5140
+  },
+  {
+   "t": "Then the site's closed while you back up, switch the code and settings, open the tunnel and build.",
+   "move_ms": 1600,
+   "hold_ms": 3940
+  },
+  {
+   "t": "It opens again for the checks, and the last stage is writing down which commit is live.",
+   "move_ms": 1200,
+   "hold_ms": 3610
+  }
+ ]
+}

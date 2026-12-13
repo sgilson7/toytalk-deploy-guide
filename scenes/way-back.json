@@ -1,0 +1,28 @@
+{
+ "id": "way-back",
+ "title": "If something fails",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "The backup comes first, then the site goes down, the build, the database changes and the site's back. The database changes are the line.",
+   "move_ms": 2200,
+   "hold_ms": 5080
+  },
+  {
+   "t": "If the build fails, the database hasn't changed. Go back to the commit the server was on, put the old settings back and run the script again.",
+   "move_ms": 1400,
+   "hold_ms": 5230
+  },
+  {
+   "t": "If something's wrong after the database changes, restore the backup's database and uploads, then the old code. Anything written since the backup is lost.",
+   "move_ms": 1400,
+   "hold_ms": 5590
+  },
+  {
+   "t": "Both end the same way, by comparing everything with the backup.",
+   "move_ms": 1000,
+   "hold_ms": 2890
+  }
+ ]
+}

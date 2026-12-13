@@ -1,0 +1,28 @@
+{
+ "id": "day-to-day",
+ "title": "Keeping it running",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "A GPU job ends when its time runs out, or when a partner group's job pushes a scavenger job off. Then every chat turn says the response safety check isn't available.",
+   "move_ms": 2000,
+   "hold_ms": 5950
+  },
+  {
+   "t": "On your Mac, book a new A10 job and wait about 20 minutes for Llama to load.",
+   "move_ms": 1600,
+   "hold_ms": 3280
+  },
+  {
+   "t": "On the server, in the tunnel's tmux session, stop the tunnel, point it at the new node and start it again. Nothing gets rebuilt or restarted.",
+   "move_ms": 2200,
+   "hold_ms": 5230
+  },
+  {
+   "t": "There's no sign-up page. An admin makes each account and adds it to a course from the course's page. Google sign-in only works for an account that exists.",
+   "move_ms": 1800,
+   "hold_ms": 5620
+  }
+ ]
+}

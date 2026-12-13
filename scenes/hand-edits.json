@@ -1,0 +1,28 @@
+{
+ "id": "hand-edits",
+ "title": "Edits someone made on the server",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "Both servers had code edited by hand, outside git. On prod, someone had worked on the server directly with VS Code and Cursor.",
+   "move_ms": 1200,
+   "hold_ms": 4780
+  },
+  {
+   "t": "Dev's edits were real fixes the release doesn't have, so they went back on top of v2.0.0 as a patch, after a test in a throwaway copy.",
+   "move_ms": 1800,
+   "hold_ms": 5020
+  },
+  {
+   "t": "Prod's were an early draft of work that's already in v2.0.0, finished. Those were set aside, not carried.",
+   "move_ms": 1800,
+   "hold_ms": 4150
+  },
+  {
+   "t": "Both are saved in the backup. Dev's fixes belong in a pull request, so the next deploy has nothing to carry.",
+   "move_ms": 1200,
+   "hold_ms": 4240
+  }
+ ]
+}

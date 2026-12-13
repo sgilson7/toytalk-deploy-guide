@@ -1,0 +1,38 @@
+{
+ "id": "needs",
+ "title": "What you need before you start",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "A sign-in to the AWS console that can see both servers. That's all the access to the servers you need.",
+   "move_ms": 1200,
+   "hold_ms": 4060
+  },
+  {
+   "t": "A Hazel account on the group's allocation, with Duo, to book the GPU that runs Llama.",
+   "move_ms": 1200,
+   "hold_ms": 3550
+  },
+  {
+   "t": "A Mac with the toytalk repository and the release's tag.",
+   "move_ms": 1200,
+   "hold_ms": 2680
+  },
+  {
+   "t": "A teammate with write access, who approves the release before it goes to prod.",
+   "move_ms": 1200,
+   "hold_ms": 3340
+  },
+  {
+   "t": "45 GB free on the server's disk, and a quiet afternoon, with teachers told the site will be down.",
+   "move_ms": 1200,
+   "hold_ms": 3910
+  },
+  {
+   "t": "Nobody needs an SSH key, and nothing gets installed on the servers. The AWS console's own terminal is enough.",
+   "move_ms": 800,
+   "hold_ms": 4270
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "disk",
+ "title": "Room on the disk",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "On 13 Dec prod's disk was completely full. Its database showed unhealthy, and its certificate hadn't renewed.",
+   "move_ms": 1600,
+   "hold_ms": 4270
+  },
+  {
+   "t": "Docker's build cache, old VS Code and Cursor files and old logs came to 39 GB. None of it is data, and everything went healthy again by itself.",
+   "move_ms": 2400,
+   "hold_ms": 5290
+  },
+  {
+   "t": "Docker's volumes are the data, every account, chat and upload. Never prune them.",
+   "move_ms": 1000,
+   "hold_ms": 3400
+  },
+  {
+   "t": "The build then used about 30 GB. Dev's first build ran out of room halfway, so start with 45 GB free.",
+   "move_ms": 1600,
+   "hold_ms": 4030
+  }
+ ]
+}

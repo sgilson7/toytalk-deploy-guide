@@ -1,0 +1,122 @@
+Deploying ToyTalk yourself
+
+1. Deploying ToyTalk yourself
+  1. A deploy is the same nine stages on each server. dev.toytalk.org goes first, and toytalk.org only once dev's checks pass.
+  2. The first five change nothing students see. Book the GPU, get onto the server, make room on its disk, carry the code over and look around.
+  3. Then the site's closed while you back up, switch the code and settings, open the tunnel and build.
+  4. It opens again for the checks, and the last stage is writing down which commit is live.
+  How a release gets onto dev.toytalk.org and toytalk.org, from what the 13 Dec 2026 deploy took
+  Sam Gilson · for the ToyTalk team
+  Every command, step by step, is in the checklist at sgilson7.github.io/toytalk-deploy-checklist.
+  Notes: I deployed v2.0.0 to both servers on 13 Dec, and this is what it took, written so you can do the next one without me. Every surprise we hit is in here, because they'll still be there next time unless someone fixes them. The last slide is the list of fixes that'd make it easier.
+
+2. What you need before you start
+  1. A sign-in to the AWS console that can see both servers. That's all the access to the servers you need.
+  2. A Hazel account on the group's allocation, with Duo, to book the GPU that runs Llama.
+  3. A Mac with the toytalk repository and the release's tag.
+  4. A teammate with write access, who approves the release before it goes to prod.
+  5. 45 GB free on the server's disk, and a quiet afternoon, with teachers told the site will be down.
+  6. Nobody needs an SSH key, and nothing gets installed on the servers. The AWS console's own terminal is enough.
+  Notes: None of this needs an SSH key, a password to the servers or anything installed on them. The AWS console's own terminal is enough. The Hazel account matters more than it looks, because Llama only runs while someone has a job booked.
+
+3. What a deploy touches
+  1. Each site runs on its own server in AWS. Everything ToyTalk is runs there in Docker containers, the database included.
+  2. The model that writes the toy's replies, and checks them, is Llama on a GPU on Hazel, NC State's cluster. A tunnel joins the server to it.
+  3. So every chat turn goes from the student to the server, through the tunnel to Hazel, and back.
+  4. Your Mac holds the release. GitHub can't reach the server, so you carry the code over by hand.
+  Notes: This is the whole picture. Two servers, the same picture for each. The part people forget is Hazel, because without a GPU job running there the site's up but chat doesn't work.
+
+4. Two terminals, and which one a command goes in
+  1. Some commands run in your Mac's own Terminal. Its prompt has your name and your Mac's.
+  2. The rest run on the server, in a terminal the AWS console opens in a browser tab. Its prompt starts with ubuntu@ip.
+  3. A Mac command pasted on the server just fails, and so does the opposite. It happened both ways on 13 Dec, so look at the prompt before every paste.
+  4. The browser tab drops after a while idle. tmux keeps your work running on the server, and tmux attach -t deploy, from a fresh tab, brings it back.
+  Notes: This sounds too obvious to say, and on 13 Dec it still went wrong both ways. When a command fails with command not found, the first thing to check is which terminal you're in.
+
+5. Getting onto a server
+  1. Sign in to the AWS console, open EC2, then Instances, pick the server and press Connect, then Connect again on EC2 Instance Connect.
+  2. Prod's server is called talktoybuilder. Dev's was stopped on 13 Dec, and the list's running filter hid it.
+  3. Clear the filter and start it. Its checks say Initializing for a few minutes, and Connect works once it says running.
+  4. Nobody needs an SSH key. The console's own terminal logs you in as ubuntu, and that's enough for every step.
+  Notes: If you can't see dev's server, it's probably stopped. Starting it is safe, it just takes a few minutes. Don't touch amby-v2, which is in the same list and isn't ToyTalk.
+
+6. Booking a GPU on Hazel
+  1. The 3-day job asks for an L40. The group may use 8 at once, and all 8 were busy, so it waited in the queue.
+  2. Its estimated start moved four times in an hour on 13 Dec. An estimate isn't a booking.
+  3. Short jobs on an A10 had room and started straight away, for just under 2 hours. Since 13 Dec, HPC suggests the scavenger queue on the same GPUs, for up to 4 days.
+  4. Llama takes about 20 minutes to load. When the log says Application startup complete and the model answers 401, it's ready.
+  Notes: Book the GPU first thing, because it takes 20 minutes to load and the rest of the deploy can happen while it does. HPC told us on 13 Dec that reservations are only for partner groups, and pointed us at the scavenger queue instead.
+
+7. Room on the disk
+  1. On 13 Dec prod's disk was completely full. Its database showed unhealthy, and its certificate hadn't renewed.
+  2. Docker's build cache, old VS Code and Cursor files and old logs came to 39 GB. None of it is data, and everything went healthy again by itself.
+  3. Docker's volumes are the data, every account, chat and upload. Never prune them.
+  4. The build then used about 30 GB. Dev's first build ran out of room halfway, so start with 45 GB free.
+  Notes: This was the biggest surprise of the day. Prod's site had been partly broken since at least 2 Dec, when its certificate failed to renew, because its disk was full, and nobody knew. Check the disk before anything else.
+
+8. Carrying the code to the server
+  1. The servers can't pull from GitHub. The repository is private, and the organization has turned off deploy keys, the usual way a server gets in.
+  2. So on your Mac, git bundle packs everything the server doesn't have yet into one file, and base64 turns it into text you can paste.
+  3. Prod's was 16,645 lines, so it went over in four parts. Each part's hash has to match on both sides before you go on.
+  4. Then git fetch reads the tag from the bundle, and the server has the release.
+  5. An owner of the GitHub organization can turn deploy keys on. Then the server fetches the tag itself, and none of this is needed.
+  Notes: Copy-pasting a release as text sounds mad, and it is, but it works, and the hashes make it safe. The real fix is one setting in GitHub that only an owner of the organization can change.
+
+9. Look first, then back up
+  1. First look without changing anything. What's running, the free disk, the certificate's dates, any edits someone made on the server, and how much data there is.
+  2. Then stop nginx so nothing new gets written, and copy the database, the uploaded files, the settings and the server's hand edits into one folder.
+  3. Restore the database copy into a scratch database and compare every table. On prod it held, 29,942 rows and 241 files, and the scratch copy was dropped.
+  4. Prod's data comes from real studies, so the backup stays on the server, readable only by ubuntu, and gets deleted after 30 days.
+  Notes: The restore into a scratch database is the step people skip, and it's the one that tells you the backup works. A backup nobody's opened might not be a backup.
+
+10. Edits someone made on the server
+  1. Both servers had code edited by hand, outside git. On prod, someone had worked on the server directly with VS Code and Cursor.
+  2. Dev's edits were real fixes the release doesn't have, so they went back on top of v2.0.0 as a patch, after a test in a throwaway copy.
+  3. Prod's were an early draft of work that's already in v2.0.0, finished. Those were set aside, not carried.
+  4. Both are saved in the backup. Dev's fixes belong in a pull request, so the next deploy has nothing to carry.
+  Notes: The server's code isn't always what's in git. Before switching to the release, look at git status and save whatever's there. Then decide, file by file, whether it's a fix to keep or a draft to set aside.
+
+11. Settings: Llama, and never OpenAI
+  1. A loop adds every setting the release needs that the server doesn't have. One line asks for a value, the reply check's model, and that's expected.
+  2. All six model settings name Llama, and the model's address is the tunnel's end on the server.
+  3. The OpenAI key stays empty, so students' words go only to Llama on Hazel. Check it every deploy, because the old settings can still name OpenAI.
+  4. The key for Llama is copied from Hazel straight into the file. Secret values never go into chat, a message or git.
+  Notes: These are the settings that decide where students' words go, so they're worth reading twice. The check at the end prints the model names and counts the keys without printing any key.
+
+12. The tunnel, then the build
+  1. Open the tunnel in its own tmux session, then check the model answers through it. 401 means it's there and wants its key.
+  2. Run the prod script. It stops the whole site first, then builds every service.
+  3. Some steps print nothing for minutes. Prod's export of one image took 7 of them. Leave it alone unless it says ERROR.
+  4. Then the database changes run. They only go one way, which is why the backup came first.
+  5. It ends with exit 0 and the site comes back up. On prod the whole build took 22 minutes.
+  Notes: The long silence is normal. If you're worried, open a second tab and watch the disk fill up. That's the build working.
+
+13. Checking it worked
+  1. Compare the database and the uploads with the backup. Every row and file has to still be there.
+  2. Both copies of the chat service have to pass the reply check's probe, and the model has to answer 200.
+  3. The voice check is refused, which is expected while Qwen isn't running. The certificate has a month or more left, and every site file arrives whole.
+  4. Then in a browser with a test account, a chat, a line the reply check blocks, and the planted failure. Stop the tunnel, and chat has to say the check isn't available.
+  Notes: The planted failure is the one that matters most. It shows a student never sees a reply the check didn't review, even when the GPU's gone.
+
+14. If something fails
+  1. The backup comes first, then the site goes down, the build, the database changes and the site's back. The database changes are the line.
+  2. If the build fails, the database hasn't changed. Go back to the commit the server was on, put the old settings back and run the script again.
+  3. If something's wrong after the database changes, restore the backup's database and uploads, then the old code. Anything written since the backup is lost.
+  4. Both end the same way, by comparing everything with the backup.
+  Notes: We didn't need either way back on 13 Dec, and both were rehearsed on a laptop first. The thing to remember is where the line is.
+
+15. Keeping it running
+  1. A GPU job ends when its time runs out, or when a partner group's job pushes a scavenger job off. Then every chat turn says the response safety check isn't available.
+  2. On your Mac, book a new A10 job and wait about 20 minutes for Llama to load.
+  3. On the server, in the tunnel's tmux session, stop the tunnel, point it at the new node and start it again. Nothing gets rebuilt or restarted.
+  4. There's no sign-up page. An admin makes each account and adds it to a course from the course's page. Google sign-in only works for an account that exists.
+  Notes: This is the part that happens every couple of hours until there's a GPU that stays up. Moving the tunnel takes a minute, and nothing on the site restarts.
+
+16. What would make the next deploy easier
+  1. An owner of the GitHub organization turns deploy keys on, so the servers fetch the release themselves and nobody pastes a bundle.
+  2. A pull request puts dev's hand-made fixes into the repository, so the next deploy has nothing to carry.
+  3. Merge #77, dev into main, so main matches what both servers run.
+  4. Delete the old version's images on both servers, so the next build has room. Prod had 11 GB left after this one.
+  5. Agree whose Hazel account books the GPU. Each job makes its key in the account that books it, and the site holds only one key, today Sam's.
+  6. And use Hazel's scavenger queue, which HPC suggested. Jobs last up to 4 days, though a partner group's job can push one off. HPC says that's been rare.
+  Notes: Most of this is one person's ten minutes. Deploy keys matter most, because they remove the strangest step of the day. The Hazel key matters if I'm not around, because the site's key only matches jobs booked from my account.

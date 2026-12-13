@@ -1,0 +1,28 @@
+{
+ "id": "pieces",
+ "title": "What a deploy touches",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "Each site runs on its own server in AWS. Everything ToyTalk is runs there in Docker containers, the database included.",
+   "move_ms": 1400,
+   "hold_ms": 4540
+  },
+  {
+   "t": "The model that writes the toy's replies, and checks them, is Llama on a GPU on Hazel, NC State's cluster. A tunnel joins the server to it.",
+   "move_ms": 1600,
+   "hold_ms": 5140
+  },
+  {
+   "t": "So every chat turn goes from the student to the server, through the tunnel to Hazel, and back.",
+   "move_ms": 3000,
+   "hold_ms": 3820
+  },
+  {
+   "t": "Your Mac holds the release. GitHub can't reach the server, so you carry the code over by hand.",
+   "move_ms": 2200,
+   "hold_ms": 3820
+  }
+ ]
+}

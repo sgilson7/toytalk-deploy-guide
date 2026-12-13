@@ -1,0 +1,28 @@
+{
+ "id": "checks",
+ "title": "Checking it worked",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "Compare the database and the uploads with the backup. Every row and file has to still be there.",
+   "move_ms": 1200,
+   "hold_ms": 3850
+  },
+  {
+   "t": "Both copies of the chat service have to pass the reply check's probe, and the model has to answer 200.",
+   "move_ms": 1600,
+   "hold_ms": 4060
+  },
+  {
+   "t": "The voice check is refused, which is expected while Qwen isn't running. The certificate has a month or more left, and every site file arrives whole.",
+   "move_ms": 1600,
+   "hold_ms": 5440
+  },
+  {
+   "t": "Then in a browser with a test account, a chat, a line the reply check blocks, and the planted failure. Stop the tunnel, and chat has to say the check isn't available.",
+   "move_ms": 1800,
+   "hold_ms": 5980
+  }
+ ]
+}

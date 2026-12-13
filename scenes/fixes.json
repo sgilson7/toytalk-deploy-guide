@@ -1,0 +1,38 @@
+{
+ "id": "fixes",
+ "title": "What would make the next deploy easier",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "An owner of the GitHub organization turns deploy keys on, so the servers fetch the release themselves and nobody pastes a bundle.",
+   "move_ms": 1200,
+   "hold_ms": 4870
+  },
+  {
+   "t": "A pull request puts dev's hand-made fixes into the repository, so the next deploy has nothing to carry.",
+   "move_ms": 1200,
+   "hold_ms": 4090
+  },
+  {
+   "t": "Merge #77, dev into main, so main matches what both servers run.",
+   "move_ms": 1200,
+   "hold_ms": 2920
+  },
+  {
+   "t": "Delete the old version's images on both servers, so the next build has room. Prod had 11 GB left after this one.",
+   "move_ms": 1200,
+   "hold_ms": 4360
+  },
+  {
+   "t": "Agree whose Hazel account books the GPU. Each job makes its key in the account that books it, and the site holds only one key, today Sam's.",
+   "move_ms": 1200,
+   "hold_ms": 5170
+  },
+  {
+   "t": "And use Hazel's scavenger queue, which HPC suggested. Jobs last up to 4 days, though a partner group's job can push one off. HPC says that's been rare.",
+   "move_ms": 1200,
+   "hold_ms": 5530
+  }
+ ]
+}

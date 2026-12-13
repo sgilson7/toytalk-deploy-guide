@@ -1,0 +1,28 @@
+{
+ "id": "access",
+ "title": "Getting onto a server",
+ "width": 960,
+ "height": 540,
+ "steps": [
+  {
+   "t": "Sign in to the AWS console, open EC2, then Instances, pick the server and press Connect, then Connect again on EC2 Instance Connect.",
+   "move_ms": 2000,
+   "hold_ms": 4960
+  },
+  {
+   "t": "Prod's server is called talktoybuilder. Dev's was stopped on 13 Dec, and the list's running filter hid it.",
+   "move_ms": 1800,
+   "hold_ms": 4180
+  },
+  {
+   "t": "Clear the filter and start it. Its checks say Initializing for a few minutes, and Connect works once it says running.",
+   "move_ms": 1800,
+   "hold_ms": 4510
+  },
+  {
+   "t": "Nobody needs an SSH key. The console's own terminal logs you in as ubuntu, and that's enough for every step.",
+   "move_ms": 1600,
+   "hold_ms": 4240
+  }
+ ]
+}
